@@ -13,7 +13,13 @@ async function main() {
   await prisma.user.deleteMany();
 
   const employer = await prisma.user.create({
-    data: { name: "Acme Hiring", email: "hr@acme.dev", role: "EMPLOYER" },
+    data: {
+      id: "seed-employer",
+      name: "Acme Hiring",
+      email: "hr@acme.dev",
+      role: "EMPLOYER",
+      emailVerified: true,
+    },
   });
 
   await prisma.job.createMany({
